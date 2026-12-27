@@ -202,7 +202,8 @@
     print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
-    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'
+    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+    history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>'
   };
 
   /* ========================================================================
@@ -291,6 +292,10 @@
       }
     }
 
+    var historyCount = (ZOSW.History2026 && Array.isArray(ZOSW.History2026.classifications))
+      ? ZOSW.History2026.classifications.length
+      : 0;
+
     var tabs = [
       { id: 'zawody', label: 'Zawody', icon: ICONS.trophy, badge: '' },
       { id: 'uczestnicy', label: 'Uczestnicy i Drużyny', icon: ICONS.users, badge: comp ? String(activeCount) : '' },
@@ -298,7 +303,8 @@
       { id: 'treningi', label: 'Treningi', icon: ICONS.compass, badge: '' },
       { id: 'losowanie', label: 'Losowanie Tur', icon: ICONS.shuffle, badge: comp ? completedDraws + '/' + (comp.roundsCount || 2) : '' },
       { id: 'wyniki', label: 'Ważenie i Wyniki', icon: ICONS.scale, badge: '' },
-      { id: 'przepisy', label: 'Przepisy ZOSW', icon: ICONS.book, badge: '' }
+      { id: 'przepisy', label: 'Przepisy ZOSW', icon: ICONS.book, badge: '' },
+      { id: 'history', label: 'Historia 2026', icon: ICONS.history, badge: historyCount ? String(historyCount) : '' }
     ];
 
     var html = '<nav class="main-nav" aria-label="Nawigacja główna"><div class="main-nav-inner">';
@@ -1960,6 +1966,10 @@
     var mainHtml = '';
     if (uiState.activeTab === 'przepisy') {
       mainHtml = renderTabRules();
+    } else if (uiState.activeTab === 'history') {
+      mainHtml = (ZOSW.HistoryUI && typeof ZOSW.HistoryUI.renderTab === 'function')
+        ? ZOSW.HistoryUI.renderTab(state, comp, uiState)
+        : '<div class="alert alert-warning">Moduł Historia 2026 (<code>js/history-ui.js</code>) nie został załadowany.</div>';
     } else if (!comp) {
       mainHtml = renderEmptyState();
     } else if (uiState.activeTab === 'zawody') {
