@@ -17,6 +17,21 @@
     drawSectorFilter: 'ALL',
     resultsSubtab: 'weighin',
     resultsRound: 1,
+    history: {
+      subview: 'tables',
+      groupFilter: 'all',
+      categoryFilter: 'all',
+      selectedClassificationId: null,
+      tableSearch: '',
+      highlightName: '',
+      sortKey: 'rank',
+      sortDir: 'asc',
+      globalSearch: '',
+      globalTypeFilter: 'all',
+      globalGroupFilter: 'all',
+      catalogSearch: '',
+      catalogMode: 'all'
+    },
     modal: null,
     toasts: [],
     lastSavedAt: ''
@@ -26,6 +41,18 @@
   function getActiveComp() {
     if (!ZOSW.Store || typeof ZOSW.Store.getActiveCompetition !== 'function') return null;
     return ZOSW.Store.getActiveCompetition(appState);
+  }
+
+  function getHistoryContext(comp) {
+    return {
+      state: appState,
+      comp: comp,
+      uiState: uiState,
+      render: render,
+      markSaved: markSaved,
+      showToast: showToast,
+      ensureCompetitionStructure: ensureCompetitionStructure
+    };
   }
 
   function markSaved() {
@@ -256,6 +283,13 @@
       uiState.activeTab = target.getAttribute('data-tab') || 'zawody';
       render();
       return;
+    }
+
+    // Historia 2026 actions (work with or without active competition)
+    if (action.indexOf('history-') === 0 && ZOSW.HistoryUI && typeof ZOSW.HistoryUI.handleClick === 'function') {
+      if (ZOSW.HistoryUI.handleClick(action, target, getHistoryContext(comp))) {
+        return;
+      }
     }
 
     // Top Header Actions
@@ -694,6 +728,12 @@
     var action = target.getAttribute('data-action');
     if (!action) return;
 
+    if (action.indexOf('history-') === 0 && ZOSW.HistoryUI && typeof ZOSW.HistoryUI.handleChange === 'function') {
+      if (ZOSW.HistoryUI.handleChange(action, target, getHistoryContext(getActiveComp()))) {
+        return;
+      }
+    }
+
     if (action === 'switch-competition') {
       appState.activeCompetitionId = target.value;
       uiState.drawRound = 1;
@@ -762,6 +802,11 @@
     }
 
     var action = target.getAttribute('data-action');
+    if (action && action.indexOf('history-') === 0 && ZOSW.HistoryUI && typeof ZOSW.HistoryUI.handleInput === 'function') {
+      if (ZOSW.HistoryUI.handleInput(action, target, getHistoryContext(getActiveComp()))) {
+        return;
+      }
+    }
     if (action === 'live-age-check') {
       handleLiveAgeCheck(target);
       return;
