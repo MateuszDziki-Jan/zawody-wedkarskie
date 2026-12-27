@@ -1,0 +1,544 @@
+/* ==========================================================================
+   ZOSW Część 3 (Dyscyplina spławikowa) — Arkusz stylów wydruku A4
+   Obsługuje drukowanie przez #print-root + window.print() (Chrome file://)
+   ========================================================================== */
+
+@media screen {
+  #print-root {
+    display: none !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 11mm 11mm 11mm;
+}
+
+@media print {
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif !important;
+    font-size: 9.5pt !important;
+    line-height: 1.32 !important;
+  }
+
+  #app-root {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block !important;
+    width: 100%;
+    color: #000000;
+    background: #ffffff;
+  }
+
+  /* ------------------------------------------------------------------------
+     Wspólny dokument (listy losowania, treningi, protokoły wyników)
+     ------------------------------------------------------------------------ */
+  .print-document {
+    width: 100%;
+  }
+
+  .print-empty {
+    padding: 16mm 10mm;
+    text-align: center;
+    border: 1px dashed #666666;
+    font-size: 11pt;
+  }
+
+  .print-doc-header {
+    border-bottom: 2px solid #000000;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+
+  .print-doc-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 8.5pt;
+    margin-bottom: 6px;
+  }
+
+  .print-org-main {
+    font-weight: 700;
+    font-size: 9.5pt;
+    letter-spacing: 0.4px;
+  }
+
+  .print-meta-right {
+    text-align: right;
+  }
+
+  .print-doc-title-bar {
+    text-align: center;
+    margin: 4px 0 6px 0;
+  }
+
+  .print-doc-title-bar h1 {
+    margin: 0;
+    font-size: 13.5pt;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .print-doc-subtitle {
+    font-size: 8.5pt;
+    color: #222222;
+    margin-top: 2px;
+  }
+
+  .print-doc-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 8pt;
+    border-top: 1px solid #888888;
+    padding-top: 4px;
+  }
+
+  /* Zgodność ZOSW */
+  .print-compliance-box {
+    border: 1px solid #333333;
+    padding: 5px 8px;
+    margin-bottom: 10px;
+    font-size: 8pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-compliance-title {
+    font-weight: 700;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    font-size: 7.8pt;
+  }
+
+  .print-compliance-box ul {
+    margin: 0;
+    padding-left: 14px;
+    list-style: none;
+  }
+
+  .print-compliance-box li {
+    margin: 1px 0;
+    text-indent: -12px;
+  }
+
+  .print-ok {
+    font-weight: 700;
+  }
+
+  .print-err {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  /* Bloki sektorów i tabele */
+  .print-sector-block {
+    margin-bottom: 11px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-sector-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    background: #ececec;
+    border: 1px solid #000000;
+    border-bottom: none;
+    padding: 4px 7px;
+    font-weight: 700;
+    font-size: 9.5pt;
+  }
+
+  .print-sector-meta {
+    font-weight: 400;
+    font-size: 8pt;
+  }
+
+  .print-section-h2 {
+    font-size: 11.5pt;
+    margin: 0 0 8px 0;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid #000000;
+    text-transform: uppercase;
+  }
+
+  .print-page-break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.6pt;
+  }
+
+  .print-table-compact {
+    font-size: 8pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #000000;
+    padding: 3.5px 5px;
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  .print-table th {
+    background: #f4f4f4;
+    font-weight: 700;
+  }
+
+  .print-table .th-sub {
+    font-weight: 400;
+    font-size: 7pt;
+  }
+
+  .print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .col-center {
+    text-align: center !important;
+  }
+
+  .col-right {
+    text-align: right !important;
+  }
+
+  .col-num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .col-sig {
+    min-width: 70px;
+    height: 20px;
+  }
+
+  .col-small {
+    font-size: 7.5pt;
+  }
+
+  .print-star {
+    font-weight: 700;
+    font-size: 9.5pt;
+  }
+
+  .print-tag {
+    font-size: 7.2pt;
+    font-weight: 600;
+    border: 1px solid #555555;
+    padding: 0 2px;
+  }
+
+  .print-row-priv {
+    background: #f7f7f7;
+  }
+
+  .print-row-balancing {
+    background: #f2f2f2;
+    font-style: italic;
+  }
+
+  .print-row-muted {
+    color: #444444;
+  }
+
+  /* Stopka z podpisami komisji */
+  .print-signatures {
+    margin-top: 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-signatures-note {
+    font-size: 8pt;
+    margin-bottom: 14px;
+  }
+
+  .print-sig-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24mm;
+    margin-top: 10mm;
+  }
+
+  .print-sig-box {
+    flex: 1;
+    text-align: center;
+  }
+
+  .print-sig-line {
+    border-bottom: 1px dotted #000000;
+    height: 14px;
+    margin-bottom: 3px;
+  }
+
+  .print-sig-caption {
+    font-size: 8pt;
+    font-style: italic;
+  }
+
+  /* ------------------------------------------------------------------------
+     KARTA STARTOWA — dyscyplina spławikowa (ZOSW cz. 3 str. 23)
+     Układ: dokładnie 2 karty na stronę A4
+     ------------------------------------------------------------------------ */
+  .print-start-cards-container {
+    width: 100%;
+  }
+
+  .start-cards-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 272mm;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .start-cards-page-last {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .start-card {
+    border: 1.2pt solid #000000;
+    padding: 4.5mm 6mm 4mm 6mm;
+    height: 131mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #ffffff;
+  }
+
+  .sc-cut-line {
+    position: relative;
+    height: 9mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sc-cut-line::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px dashed #666666;
+  }
+
+  .sc-cut-line span {
+    position: relative;
+    background: #ffffff;
+    padding: 0 6px;
+    font-size: 7pt;
+    color: #555555;
+  }
+
+  .sc-top-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 8.2pt;
+    line-height: 1.3;
+  }
+
+  .sc-top-left,
+  .sc-top-right {
+    width: 49%;
+  }
+
+  .sc-pzw-title,
+  .sc-comp-type {
+    font-weight: 700;
+    margin: 1px 0;
+  }
+
+  .sc-field-line {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 1.5px;
+  }
+
+  .sc-dotted-val {
+    flex: 1;
+    border-bottom: 1px dotted #000000;
+    font-weight: 600;
+    padding-left: 2px;
+    min-height: 11px;
+  }
+
+  .sc-title-block {
+    text-align: center;
+    margin: 2px 0 2px 0;
+  }
+
+  .sc-title {
+    font-size: 12pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+
+  .sc-subtitle {
+    font-size: 8.8pt;
+    font-style: italic;
+  }
+
+  .sc-meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 8.8pt;
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    padding: 2.5px 4px;
+    margin: 2px 0;
+  }
+
+  .sc-angler-block {
+    font-size: 8.8pt;
+    margin: 2px 0;
+  }
+
+  .sc-angler-line {
+    margin-bottom: 2px;
+  }
+
+  .sc-angler-label {
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .sc-angler-val {
+    font-weight: 700;
+    font-size: 9.5pt;
+    margin-left: 4px;
+  }
+
+  .sc-judge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    margin-top: 2px;
+    font-size: 8.2pt;
+  }
+
+  .sc-judge-name {
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  .sc-dotted-blank {
+    flex: 1;
+    border-bottom: 1px dotted #000000;
+    min-height: 10px;
+  }
+
+  .sc-judge-sig {
+    width: 34%;
+    text-align: center;
+  }
+
+  .sc-sig-dots {
+    border-bottom: 1px dotted #000000;
+    height: 11px;
+    margin-bottom: 1px;
+  }
+
+  .sc-sig-label {
+    font-size: 7pt;
+    font-style: italic;
+  }
+
+  .sc-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.4pt solid #000000;
+    font-size: 8.3pt;
+    margin: 3px 0;
+  }
+
+  .sc-table td {
+    border: 1px solid #000000;
+    padding: 3px 6px;
+    vertical-align: middle;
+  }
+
+  .sc-td-label {
+    width: 66%;
+  }
+
+  .sc-td-val {
+    width: 34%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 9pt;
+    min-height: 16px;
+  }
+
+  .sc-row-final td {
+    background: #f2f2f2;
+    border-top: 1.2pt solid #000000;
+  }
+
+  .sc-notes {
+    margin-top: 2px;
+  }
+
+  .sc-notes-title {
+    font-size: 8pt;
+    margin-bottom: 2px;
+  }
+
+  .sc-notes-filled {
+    font-size: 8pt;
+    border-bottom: 1px dotted #000000;
+    padding: 1px 2px;
+    min-height: 13px;
+  }
+
+  .sc-note-line {
+    border-bottom: 1px dotted #000000;
+    height: 12px;
+  }
+
+  .sc-bottom-sigs {
+    display: flex;
+    justify-content: space-between;
+    gap: 18mm;
+    margin-top: 4px;
+  }
+
+  .sc-bottom-sig-box {
+    flex: 1;
+    text-align: center;
+  }
+}
