@@ -1533,6 +1533,440 @@ html, body {
   font-size: 14px;
 }
 
+/* ==========================================================================
+   Historia 2026 (GKS PZW Classifications, Search & PDF Catalog)
+   ========================================================================== */
+.history-hero-card {
+  background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+  border-color: var(--navy-800);
+  color: var(--white);
+}
+
+.history-hero-inner {
+  padding: 20px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.history-hero-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+
+.history-hero-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.history-hero-desc {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+  max-width: 780px;
+}
+
+.history-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.history-filter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-filter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-selector-row {
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.history-filter-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--slate-500);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--slate-300);
+  background: var(--white);
+  color: var(--slate-700);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--sky-600);
+  color: var(--navy-900);
+  background: var(--sky-50);
+}
+
+.filter-pill.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+}
+
+.filter-pill.is-empty {
+  opacity: 0.48;
+}
+
+.filter-pill-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--slate-100);
+  color: var(--slate-700);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-pill.active .pill-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+}
+
+.history-cls-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  scrollbar-width: thin;
+}
+
+.history-cls-chip {
+  flex: 0 0 auto;
+  width: 225px;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--slate-200);
+  background: var(--slate-50);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: inherit;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.history-cls-chip:hover {
+  border-color: var(--sky-600);
+  background: var(--white);
+}
+
+.history-cls-chip.active {
+  border-color: var(--sky-600);
+  background: var(--sky-50);
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.14);
+}
+
+.history-cls-chip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.history-cls-chip-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.history-table-header {
+  align-items: flex-start;
+}
+
+.history-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.history-inline-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.history-inline-search .form-control-sm {
+  width: 210px;
+}
+
+.history-highlight-bar {
+  padding: 8px 18px;
+  background: var(--sky-50);
+  border-bottom: 1px solid #bae6fd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #0c4a6e;
+}
+
+/* Sortable Table Headers & Medal Badges */
+.data-table th.sortable-th {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.data-table th.sortable-th:hover {
+  background: var(--slate-200);
+  color: var(--navy-900);
+}
+
+.data-table th.sortable-th.is-sorted {
+  background: var(--sky-100);
+  color: var(--navy-900);
+}
+
+.th-sort-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sort-indicator {
+  font-size: 10px;
+  opacity: 0.45;
+}
+
+.data-table th.sortable-th.is-sorted .sort-indicator {
+  opacity: 1;
+  color: var(--sky-700);
+}
+
+.medal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.medal-badge.medal-1 {
+  background: #fef08a;
+  color: #854d0e;
+  border: 1px solid #eab308;
+}
+
+.medal-badge.medal-2 {
+  background: #e2e8f0;
+  color: #1e293b;
+  border: 1px solid #94a3b8;
+}
+
+.medal-badge.medal-3 {
+  background: #fed7aa;
+  color: #9a3412;
+  border: 1px solid #ea580c;
+}
+
+.data-table tr.row-medal-1 {
+  background: #fefce8;
+}
+
+.data-table tr.row-medal-2 {
+  background: #f8fafc;
+}
+
+.data-table tr.row-medal-3 {
+  background: #fff7ed;
+}
+
+.data-table tr.row-history-highlight {
+  background: var(--sky-100) !important;
+  outline: 2px solid var(--sky-600);
+  outline-offset: -2px;
+}
+
+.history-name-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy-900);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(2, 132, 199, 0.35);
+  text-underline-offset: 2px;
+  transition: color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.history-name-link:hover {
+  color: var(--sky-700);
+  text-decoration-color: var(--sky-600);
+}
+
+.history-import-btn:hover {
+  border-color: var(--teal-600);
+  color: var(--teal-700);
+  background: var(--teal-50);
+}
+
+/* Global Search & Profile Cards */
+.history-global-search-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.history-global-search-bar .form-control {
+  font-size: 14.5px;
+  padding: 10px 13px;
+}
+
+.history-results-meta {
+  font-size: 13px;
+  color: var(--slate-600);
+}
+
+.history-profiles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.history-profile-card + .history-profile-card {
+  margin-top: 0;
+}
+
+.history-profile-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.history-app-title {
+  font-weight: 600;
+  color: var(--navy-900);
+  font-size: 13px;
+}
+
+.history-app-meta {
+  margin-top: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+}
+
+/* PDF Catalog Grid */
+.pdf-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.pdf-catalog-card {
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--slate-50);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.pdf-catalog-card:hover {
+  border-color: var(--sky-600);
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+}
+
+.pdf-catalog-card.has-table {
+  background: var(--white);
+  border-left: 3px solid var(--teal-600);
+}
+
+.pdf-catalog-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-catalog-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy-900);
+  line-height: 1.35;
+  flex: 1;
+}
+
+.pdf-catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
 /* Footer */
 .app-footer {
   max-width: 1440px;
@@ -1570,5 +2004,12 @@ html, body {
   }
   .comp-selector {
     min-width: 150px;
+  }
+  .history-hero-actions {
+    align-items: flex-start;
+  }
+  .history-inline-search .form-control-sm {
+    width: 100%;
+    min-width: 160px;
   }
 }
